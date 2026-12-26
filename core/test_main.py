@@ -19,7 +19,7 @@ for request, expected in tests:
 
     assert result == expected, "Ошибка классификации!"
 
-print("Все тесты успешно пройдены!") = OrionCore()
+print("Все тесты успешно пройдены!")
 
 tests = [
     ("Найди информацию о рынке", "RESEARCH"),
