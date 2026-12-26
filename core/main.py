@@ -30,24 +30,37 @@ class OrionCore:
             ]
         }
 
-    def classify_task(self, request):
-        """Определяет категорию пользовательского запроса."""
+classify_task(self, request):
+    request = request.lower()
 
-        if not isinstance(request, str):
-            raise TypeError("Запрос должен быть текстом.")
+    # Анализ бизнеса
+    if any(word in request for word in [
+        "бизнес", "продажи", "клиенты", "выручка",
+        "прибыль", "маркетинг"
+    ]):
+        return "BUSINESS"
 
-        request = " ".join(request.casefold().split())
+    # Работа с документами
+    if any(word in request for word in [
+        "документ", "pdf", "word", "текст"
+    ]):
+        return "DOCS"
 
-        if not request:
-            return "GENERAL"
+    # Финансы
+    if any(word in request for word in [
+        "деньги", "финансы", "бюджет",
+        "расходы", "доходы"
+    ]):
+        return "FINANCE"
 
-        for category, keywords in self.categories.items():
-            if any(word in request for word in keywords):
-                return category
+    # Исследования
+    if any(word in request for word in [
+        "найди", "информация", "поиск",
+        "исследуй", "рынок"
+    ]):
+        return "RESEARCH"
 
-        return "GENERAL"
-
-
+    return "GENERAL"
 if __name__ == "__main__":
     orion = OrionCore()
 
