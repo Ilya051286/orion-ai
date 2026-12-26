@@ -18,4 +18,6 @@ jobs:
           python-version: "3.12"
 
       - name: Run ORION AI tests
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python core/test_main.py
