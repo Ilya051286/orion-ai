@@ -30,7 +30,7 @@ class OrionCore:
             ]
         }
 
-classify_task(self, request):
+        def classify_task(self, request):
     request = request.lower()
 
     # Анализ бизнеса
