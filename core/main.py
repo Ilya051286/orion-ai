@@ -30,39 +30,39 @@ class OrionCore:
             ]
         }
 
-        def classify_task(self, request):
+    def classify_task(self, request):
              request = request.lower()
 
-    # Анализ бизнеса
-    if any(word in request for word in [
-        "бизнес", "продажи", "клиенты", "выручка",
-        "прибыль", "маркетинг"
-    ]):
-        return "BUSINESS"
+            # Анализ бизнеса
+             if any(word in request for word in [
+                "бизнес", "продажи", "клиенты", "выручка",
+                "прибыль", "маркетинг"
+             ]):
+               return "BUSINESS"
 
-    # Работа с документами
-    if any(word in request for word in [
-        "документ", "pdf", "word", "текст"
-    ]):
-        return "DOCS"
+            # Работа с документами
+             if any(word in request for word in [
+                "документ", "pdf", "word", "текст"
+             ]):
+               return "DOCS"
 
-    # Финансы
-    if any(word in request for word in [
-        "деньги", "финансы", "бюджет",
-        "расходы", "доходы"
-    ]):
-        return "FINANCE"
+             # Финансы
+             if any(word in request for word in [
+               "деньги", "финансы", "бюджет",
+               "расходы", "доходы"
+             ]):
+               return "FINANCE"
 
-    # Исследования
-    if any(word in request for word in [
-        "найди", "информация", "поиск",
-        "исследуй", "рынок"
-    ]):
-        return "RESEARCH"
+             # Исследования
+             if any(word in request for word in [
+               "найди", "информация", "поиск",
+               "исследуй", "рынок"
+             ]):
+               return "RESEARCH"
 
-    return "GENERAL"
-if __name__ == "__main__":
-    orion = OrionCore()
+               return "GENERAL"
+             if __name__ == "__main__":
+                orion = OrionCore()
 
     print("ORION AI запущен!")
     print("Введите свою задачу:")
