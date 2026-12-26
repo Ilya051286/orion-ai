@@ -31,7 +31,7 @@ class OrionCore:
         }
 
         def classify_task(self, request):
-    request = request.lower()
+             request = request.lower()
 
     # Анализ бизнеса
     if any(word in request for word in [
