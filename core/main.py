@@ -31,7 +31,7 @@ class OrionCore:
                 "инвестиции", "стоимость", "платежи"
             ]
         }
-       def ask_ai(self, request):
+      def ask_ai(self, request):
         api_key = os.getenv("OPENAI_API_KEY")
 
         if not api_key:
@@ -53,7 +53,7 @@ class OrionCore:
             return "Ошибка: библиотека openai не установлена."
         except Exception as error:
             return f"Ошибка OpenAI: {error}"
-       def classify_task(self, request):
+      def classify_task(self, request):
              request = request.lower()
 
             # Анализ бизнеса
