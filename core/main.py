@@ -60,7 +60,7 @@ class OrionCore:
              ]):
                return "RESEARCH"
 
-               return "GENERAL"
+             return "GENERAL"
 if __name__ == "__main__":
     orion = OrionCore()
 
