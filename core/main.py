@@ -61,8 +61,8 @@ class OrionCore:
                return "RESEARCH"
 
                return "GENERAL"
-             if __name__ == "__main__":
-                orion = OrionCore()
+if __name__ == "__main__":
+    orion = OrionCore()
 
     print("ORION AI запущен!")
     print("Введите свою задачу:")
