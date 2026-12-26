@@ -1,3 +1,5 @@
+import os
+
 class OrionCore:
     """Центральное ядро платформы ORION AI."""
 
@@ -29,8 +31,29 @@ class OrionCore:
                 "инвестиции", "стоимость", "платежи"
             ]
         }
+       def ask_ai(self, request):
+        api_key = os.getenv("OPENAI_API_KEY")
 
-    def classify_task(self, request):
+        if not api_key:
+            return "Ошибка: API-ключ не найден."
+
+        try:
+            from openai import OpenAI
+
+            client = OpenAI(api_key=api_key)
+
+            response = client.responses.create(
+                model="gpt-6-luna",
+                input=request
+            )
+
+            return response.output_text
+
+        except ImportError:
+            return "Ошибка: библиотека openai не установлена."
+        except Exception as error:
+            return f"Ошибка OpenAI: {error}"
+       def classify_task(self, request):
              request = request.lower()
 
             # Анализ бизнеса
@@ -72,3 +95,6 @@ if __name__ == "__main__":
     agent = orion.classify_task(user_request)
 
     print("Выбранный модуль:", agent)
+
+    answer = orion.ask_ai(user_request)
+    print("Ответ ORION AI:", answer)
