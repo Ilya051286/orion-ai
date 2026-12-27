@@ -1,3 +1,6 @@
+import os
+from core.main import OrionCore
+
 
 def main():
     if not os.getenv("OPENAI_API_KEY"):
@@ -18,3 +21,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
