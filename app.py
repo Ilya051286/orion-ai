@@ -40,7 +40,7 @@ if user_input:
         with st.spinner("ORION AI думает..."):
             try:
                 response = client.responses.create(
-                    model="gpt-6.3-astra",
+                    model="gpt-6-luna",
                     input=[
                         {
                             "role": "system",
