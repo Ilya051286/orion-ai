@@ -24,3 +24,8 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python core/test_main.py
+        
+       - name: Test OpenAI API
+         env:
+           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+         run: python test_openai.py
