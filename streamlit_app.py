@@ -1,4 +1,5 @@
 import streamlit as st
+from openai import OpenAI
 
 st.set_page_config(
     page_title="ORION AI",
@@ -10,34 +11,77 @@ st.title("🚀 ORION AI")
 st.subheader("Universal Artificial Intelligence Platform")
 
 st.markdown("---")
-
 st.header("Центральная панель управления")
 
-task = st.text_area(
-    "Какую задачу поручить ORION AI?",
-    placeholder="Опиши свою задачу..."
-)
+# Проверяем наличие API-ключа
+if "OPENAI_API_KEY" not in st.secrets:
+    st.error("Не найден OPENAI_API_KEY. Проверь настройки Secrets.")
+    st.stop()
 
-if st.button("🚀 Запустить ORION AI"):
-    if task.strip():
-        st.info("Задача принята. Подключение ИИ будет добавлено следующим этапом.")
-        st.write("Твоя задача:", task)
-    else:
-        st.warning("Сначала введи задачу.")
+# Подключаем OpenAI
+client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
+
+# История диалога
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+# Показываем предыдущие сообщения
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+
+# Поле для общения
+task = st.chat_input("Напиши задачу для ORION AI...")
+
+if task:
+    st.session_state.messages.append({
+        "role": "user",
+        "content": task
+    })
+
+    with st.chat_message("user"):
+        st.markdown(task)
+
+    with st.chat_message("assistant"):
+        with st.spinner("ORION AI думает..."):
+            try:
+                response = client.responses.create(
+                    model="gpt-6-luna",
+                    instructions=(
+                        "Ты ORION AI — универсальный ИИ-помощник. "
+                        "Отвечай полезно, понятно и структурированно. "
+                        "Поддерживай русский, английский и немецкий языки."
+                    ),
+                    input=st.session_state.messages
+                )
+
+                answer = response.output_text
+                st.markdown(answer)
+
+                st.session_state.messages.append({
+                    "role": "assistant",
+                    "content": answer
+                })
+
+            except Exception as e:
+                st.error(f"Ошибка подключения к ИИ: {e}")
 
 st.markdown("---")
-
-st.subheader("Модули ORION AI")
+st.header("Модули ORION AI")
 
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    st.info("🔍 RESEARCH\n\nИсследования и аналитика")
-
-with col2:
+    st.info("🔎 RESEARCH\n\nИсследования и аналитика")
     st.info("📄 DOCS\n\nРабота с документами")
-
-with col3:
     st.info("💼 BUSINESS\n\nБизнес-задачи")
 
-col4, col5, col6 = st.columns(3)
+with col2:
+    st.info("💰 FINANCE\n\nФинансовая аналитика")
+    st.info("🧠 MEMORY\n\nПамять системы")
+    st.info("🛡️ SECURITY\n\nБезопасность")
+
+with col3:
+    st.info("🤖 AGENTS\n\nИИ-агенты")
+    st.info("🎨 STUDIO\n\nТворческие задачи")
+    st.info("⚙️ CORE\n\nЦентральное ядро")
