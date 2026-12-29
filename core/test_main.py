@@ -10,14 +10,22 @@ tests = [
     ("Привет, как дела?", "GENERAL"),
 ]
 
-for request, expected in tests:
-    result = orion.classify_task(request)
+for "user_input, expected",
+    [
+        ("Найди информацию о рынке", "RESEARCH"),
+        ("Проанализируй PDF документ", "DOCS"),
+        ("Изучи продажи и клиентов", "BUSINESS"),
+        ("Рассчитай бюджет", "FINANCE"),
+        ("Привет, как дела?", "GENERAL"),
+        ("Покажи новости рынка", "RESEARCH"),
+        ("Подготовь текстовый документ", "DOCS"),
+        ("Рассчитай расходы", "FINANCE"),
+        ("Помоги с маркетингом", "BUSINESS"),
+        ("Расскажи анекдот", "GENERAL"),
+    ],
+)
+def test_classify_task(orion, user_input, expected):
+    result = orion.classify_task(user_input)
 
-    print("Запрос:", request)
-    print("Ожидалось:", expected)
-    print("Получено:", result)
-
-    assert result == expected, "Ошибка классификации!"
-
-print("Все тесты успешно пройдены!")
+    assert result == expected
 
