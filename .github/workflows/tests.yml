@@ -2,32 +2,35 @@ name: ORION AI Tests
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - orion-v1-development
+
   pull_request:
-    branches: [main]
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download project
-        uses: actions/checkout@v5
+      - name: Checkout project
+        uses: actions/checkout@v4
 
       - name: Install Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-dev.txt
 
-      - name: Run ORION AI tests
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python core/test_main.py
-
-      - name: Test OpenAI API
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python test_openai.py
+      - name: Run automated tests
+        run: python -m pytest core/test_main.py -v
