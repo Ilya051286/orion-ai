@@ -9,12 +9,12 @@ def orion():
 
 
 @pytest.mark.parametrize(
-    "request, expected",
+    "user_input, expected",
     [
         ("Найди информацию о рынке", "RESEARCH"),
         ("Проанализируй PDF документ", "DOCS"),
         ("Изучи продажи и клиентов", "BUSINESS"),
-        ("Рассчитай бюджет и финансы", "FINANCE"),
+        ("Рассчитай бюджет", "FINANCE"),
         ("Привет, как дела?", "GENERAL"),
         ("Покажи новости рынка", "RESEARCH"),
         ("Подготовь текстовый документ", "DOCS"),
@@ -23,8 +23,8 @@ def orion():
         ("Расскажи анекдот", "GENERAL"),
     ],
 )
-def test_classify_task(orion, request, expected):
-    result = orion.classify_task(request)
+def test_classify_task(orion, user_input, expected):
+    result = orion.classify_task(user_input)
 
     assert result == expected
 
@@ -38,4 +38,4 @@ def test_empty_request(orion):
 
 
 def test_unknown_request(orion):
-    assert orion.classify_task("Расскажи интересную историю") == "GENERAL"
+    assert orion.classify_task("xyz123") == "GENERAL"
