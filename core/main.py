@@ -1,49 +1,49 @@
 import os
 
+
 class OrionCore:
     """Центральное ядро платформы ORION AI."""
 
     def __init__(self):
         self.name = "ORION AI"
-
         self.categories = {
             "RESEARCH": [
                 "найди", "найти", "исследуй", "изучи",
                 "информация", "информацию", "поиск",
                 "рынок", "новости", "сравни"
             ],
-
             "DOCS": [
                 "документ", "документы", "pdf",
                 "word", "текст", "файл",
                 "прочитай", "проанализируй документ"
             ],
-
             "BUSINESS": [
                 "бизнес", "продажи", "продажи",
                 "клиенты", "компания", "предпринимательство",
                 "маркетинг", "прибыль", "конкуренты"
             ],
-
             "FINANCE": [
                 "деньги", "финансы", "бюджет",
                 "рассчитай", "расходы", "доходы",
                 "инвестиции", "стоимость", "платежи"
             ]
         }
+
     def ask_ai(self, request):
-        api_key = os.getenv("OPENAI_API_KEY")
+        api_key = os.getenv("GEMINI_API_KEY")
 
         if not api_key:
-            return "Ошибка: API-ключ не найден."
+            return "Ошибка: GEMINI_API_KEY не найден."
 
         try:
             from openai import OpenAI
 
-            client = OpenAI(api_key=api_key)
+            client = OpenAI(
+                api_key=api_key,
+                base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+            )
 
             agent = self.classify_task(request)
-
             context = ""
 
             if agent == "RESEARCH":
@@ -70,62 +70,51 @@ class OrionCore:
             else:
                 prompt = request
 
-            response = client.responses.create(
-                model="gpt-4o-mini",
-                input=prompt,
+            response = client.chat.completions.create(
+                model="gemini-3.5-flash-lite",
+                messages=[{"role": "user", "content": prompt}]
             )
 
-            return response.output_text
+            return response.choices[0].message.content
 
         except ImportError:
             return "Ошибка: библиотека openai не установлена."
         except Exception as error:
-            return f"Ошибка OpenAI: {error}"
+            return f"Ошибка Gemini: {error}"
+
     def classify_task(self, request):
-             request = request.lower()
+        request = request.lower()
 
-            # Анализ бизнеса
-             if any(word in request for word in [
-                "бизнес", "продажи", "клиенты", "выручка",
-                "прибыль", "маркетинг"
-             ]):
-               return "BUSINESS"
+        if any(word in request for word in [
+            "бизнес", "продажи", "клиенты", "выручка",
+            "прибыль", "маркетинг"
+        ]):
+            return "BUSINESS"
 
-            # Работа с документами
-             if any(word in request for word in [
-                "документ", "pdf", "word", "текст"
-             ]):
-               return "DOCS"
+        if any(word in request for word in [
+            "деньги", "финансы", "бюджет",
+            "расходы", "доходы"
+        ]):
+            return "FINANCE"
 
-             # Финансы
-             if any(word in request for word in [
-               "деньги", "финансы", "бюджет",
-               "расходы", "доходы"
-             ]):
-               return "FINANCE"
+        if any(word in request for word in [
+            "найди", "найти",
+            "информация", "информацию",
+            "поиск", "исследуй", "изучи",
+            "рынок", "рынка", "рынке",
+            "новости", "новость", "сравни"
+        ]):
+            return "RESEARCH"
 
-             # Исследования
-             if any(word in request for word in [
-               "найди", "найти",
-               "информация", "информацию",
-               "поиск", "исследуй", "изучи",
-               "рынок", "рынка", "рынке",
-               "новости", "новость", "сравни"
-             ]):
-               return "RESEARCH"
+        return "GENERAL"
 
-             return "GENERAL"
+
 if __name__ == "__main__":
     orion = OrionCore()
-
     print("ORION AI запущен!")
     print("Введите свою задачу:")
-
     user_request = input("> ")
-
     agent = orion.classify_task(user_request)
-
     print("Выбранный модуль:", agent)
-
     answer = orion.ask_ai(user_request)
     print("Ответ ORION AI:", answer)

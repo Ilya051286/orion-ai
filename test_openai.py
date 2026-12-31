@@ -3,8 +3,8 @@ from core.main import OrionCore
 
 
 def main():
-    if not os.getenv("OPENAI_API_KEY"):
-        raise SystemExit("API-ключ не найден.")
+    if not os.getenv("GEMINI_API_KEY"):
+        raise SystemExit("GEMINI_API_KEY не найден.")
 
     orion = OrionCore()
 
@@ -15,10 +15,9 @@ def main():
     if not answer or answer.startswith("Ошибка"):
         raise SystemExit(f"Проверка не пройдена: {answer}")
 
-    print("OpenAI API: подключение успешно!")
+    print("Gemini API: подключение успешно!")
     print("Ответ модели:", answer)
 
 
 if __name__ == "__main__":
     main()
-
