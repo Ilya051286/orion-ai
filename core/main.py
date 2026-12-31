@@ -43,7 +43,7 @@ class OrionCore:
             client = OpenAI(api_key=api_key)
 
             response = client.responses.create(
-                model="gpt-6-luna",
+                model="gpt-40-mini",
                 input=request
             )
 
