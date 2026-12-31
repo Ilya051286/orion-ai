@@ -42,9 +42,37 @@ class OrionCore:
 
             client = OpenAI(api_key=api_key)
 
+            agent = self.classify_task(request)
+
+            context = ""
+
+            if agent == "RESEARCH":
+                from research.search import search_web
+
+                results = search_web(request)
+
+                if isinstance(results, dict) and "results" in results:
+                    snippets = []
+                    for item in results["results"]:
+                        title = item.get("title", "")
+                        content = item.get("content", "")
+                        url = item.get("url", "")
+                        snippets.append(f"{title}\n{content}\n{url}")
+                    context = "\n\n".join(snippets)
+
+            if context:
+                prompt = (
+                    f"Используй результаты поиска ниже, чтобы ответить на вопрос.\n\n"
+                    f"Вопрос: {request}\n\n"
+                    f"Результаты поиска:\n{context}\n\n"
+                    f"Ответь кратко и по делу, укажи источники."
+                )
+            else:
+                prompt = request
+
             response = client.responses.create(
-                model="gpt-40-mini",
-                input=request
+                model="gpt-4o-mini",
+                input=prompt,
             )
 
             return response.output_text
